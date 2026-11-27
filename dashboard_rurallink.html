@@ -673,32 +673,15 @@
     color: var(--ink-muted);
   }
 
-  .gloss-badge {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 1px 7px;
-    border-radius: 4px;
-    margin-right: 6px;
-    vertical-align: baseline;
+  .math-inline {
+    font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+    font-size: 106%;
+    line-height: 1;
+    white-space: nowrap;
   }
 
-  .gloss-badge-impl {
-    background: #eff6ff;
-    color: #1d4ed8;
-    border: 1px solid #bfdbfe;
-  }
-
-  .gloss-badge-lit {
-    background: #fffbeb;
-    color: #b45309;
-    border: 1px solid #fde68a;
-  }
-
-  .gloss-badge-theory {
-    background: #f1f5f9;
-    color: #475569;
-    border: 1px solid #cbd5e1;
+  .math-inline sub, .math-inline sup {
+    font-size: 74%;
   }
 
   /* Intro Petir Teknik Elektro Unpad */
@@ -841,7 +824,7 @@
 
       <div class="control-group">
         <div class="control-label">
-          <span>Jumlah Resource Block (N_RB)</span>
+          <span>Jumlah Resource Block (<span class="math-inline"><i>N</i><sub>RB</sub></span>)</span>
           <span class="val-readout" id="lblRb">25 RB (4,50 MHz)</span>
         </div>
         <div class="segmented five-col" role="group" aria-label="Pilih Jumlah RB">
@@ -882,7 +865,7 @@
 
       <div class="control-group">
         <label class="control-label" for="rngDist">
-          <span>Jarak UE ke BTS (d)</span>
+          <span>Jarak UE ke BTS (<span class="math-inline"><i>d</i></span>)</span>
           <span class="val-readout" id="lblDist">4,0 km</span>
         </label>
         <input id="rngDist" type="range" min="1.0" max="12.0" step="0.2" value="4.0" />
@@ -891,7 +874,7 @@
 
       <div class="control-group">
         <label class="control-label" for="rngPt">
-          <span>Daya Pancar UE (Pt)</span>
+          <span>Daya Pancar UE (<span class="math-inline"><i>P</i><sub>t</sub></span>)</span>
           <span class="val-readout" id="lblPt">23 dBm</span>
         </label>
         <input id="rngPt" type="range" min="20" max="26" step="1" value="23" />
@@ -923,7 +906,7 @@
               <td id="cmpMod1800">-</td>
             </tr>
             <tr>
-              <td>Laju R_b</td>
+              <td>Laju <span class="math-inline"><i>R</i><sub>b</sub></span></td>
               <td id="cmpRate700">-</td>
               <td id="cmpRate900">-</td>
               <td id="cmpRate1800">-</td>
@@ -947,9 +930,9 @@
           <div class="t-sub" id="kpiPlSub">Margin 0,0 dB</div>
         </div>
         <div class="telemetry-cell">
-          <div class="t-label">Noise Floor (N_RB)</div>
+          <div class="t-label">Noise Floor (<span class="math-inline"><i>N</i><sub>RB</sub></span>)</div>
           <div class="t-value" id="kpiNoise">-</div>
-          <div class="t-sub" id="kpiNoiseSub">B_active = 4,50 MHz</div>
+          <div class="t-sub" id="kpiNoiseSub"><span class="math-inline"><i>B</i><sub>active</sub></span> = 4,50 MHz</div>
         </div>
         <div class="telemetry-cell">
           <div class="t-label">Uplink SNR</div>
@@ -964,12 +947,12 @@
         <div class="telemetry-cell">
           <div class="t-label">BER Estimasi</div>
           <div class="t-value" id="kpiBer">-</div>
-          <div class="t-sub">Target ≤ 1,0e-2</div>
+          <div class="t-sub">Target &le; 1,0e-2</div>
         </div>
         <div class="telemetry-cell">
-          <div class="t-label">Laju Nominal (R_b)</div>
+          <div class="t-label">Laju Nominal (<span class="math-inline"><i>R</i><sub>b</sub></span>)</div>
           <div class="t-value" id="kpiRate">-</div>
-          <div class="t-sub">B_active · k (bps/simbol)</div>
+          <div class="t-sub"><span class="math-inline"><i>B</i><sub>active</sub> &middot; <i>k</i></span> (bps/simbol)</div>
         </div>
       </div>
 
@@ -987,7 +970,7 @@
 
         <article class="panel chart-panel">
           <div class="chart-head">
-            <h2>Konstelasi 16-QAM Uplink pada Jarak &amp; N_RB Aktif</h2>
+            <h2>Konstelasi 16-QAM Uplink pada Jarak &amp; <span class="math-inline"><i>N</i><sub>RB</sub></span> Aktif</h2>
             <div class="chart-actions">
               <span class="chart-note">700 MHz · 900 MHz · 1800 MHz</span>
               <button type="button" class="btn-mini" data-dl-canvas="cvConst" data-dl-name="rurallink_konstelasi_16qam.png">Unduh PNG</button>
@@ -1019,12 +1002,6 @@
 
   <section id="tab-res" class="tab-panel" role="tabpanel" aria-label="Hasil Penelitian">
     <div class="subpage">
-      <div class="callout">
-        <strong>Catatan Validasi Data:</strong> Seluruh angka di halaman ini diambil langsung dari hasil eksekusi mesin Python tervalidasi
-        (<code>900/1800 MHz</code>, UE <code>23 dBm</code>, target <code>BER 10⁻²</code>, <code>seed 42</code>, <code>5.000</code> realisasi bersama, grid <code>1–12 km</code>).
-        <strong>THEORETICAL</strong> = path loss median &amp; rumus analitis; <strong>SIMULATED</strong> = shadowing log-normal, Rayleigh fading, dan Monte Carlo <code>10⁶</code> bit.
-      </div>
-
       <div class="filter-row">
         <div class="filter-group">
           <span class="control-label">Lingkungan:</span>
@@ -1119,9 +1096,9 @@
                 <th>Frekuensi</th>
                 <th>Lingkungan</th>
                 <th>Jarak</th>
-                <th>N_RB</th>
+                <th><span class="math-inline"><i>N</i><sub>RB</sub></span></th>
                 <th>Modulasi</th>
-                <th>Eb/N0 (dB)</th>
+                <th><span class="math-inline"><i>E</i><sub>b</sub>/<i>N</i><sub>0</sub></span> (dB)</th>
                 <th>Teori AWGN</th>
                 <th>MC AWGN</th>
                 <th>Teori Rayleigh</th>
@@ -1186,8 +1163,8 @@
         <ul class="doc-list">
           <li><strong>Propagasi Close-In (CI):</strong> Parameter LOS dan NLOS diadaptasi dari kampanye pengukuran 1400 MHz (Park et al., 2023) lalu diekstrapolasi ke 900/1800 MHz (serta suplemen 700 MHz).</li>
           <li><strong>Link Budget Uplink:</strong> Daya pancar UE 23 dBm, gain antena UE 0 dBi, gain BTS 11 dBi, feeder loss 5 dB, body loss 3 dB, NF 4 dB (Yogapratama et al., 2015; Reddy et al., 2022).</li>
-          <li><strong>Ambang Modulasi AWGN (BER = 10⁻²):</strong> BPSK 4,32 dB (Es/N0 4,32 dB); QPSK 4,32 dB (Es/N0 7,33 dB); 16-QAM 7,88 dB (Es/N0 13,90 dB); 64-QAM 11,95 dB (Es/N0 19,74 dB).</li>
-          <li><strong>Optimasi S0 s.d. S3 &amp; R0:</strong> Semua opsi (Modulasi, N_RB) yang memenuhi target BER diuji dan dipilih berdasarkan laju data nominal tertinggi. Mengurangi N_RB menurunkan noise floor hingga +13,98 dB (25 ke 1 RB).</li>
+          <li><strong>Ambang Modulasi AWGN (BER = 10⁻²):</strong> BPSK 4,32 dB (<span class="math-inline"><i>E</i><sub>s</sub>/<i>N</i><sub>0</sub></span> 4,32 dB); QPSK 4,32 dB (<span class="math-inline"><i>E</i><sub>s</sub>/<i>N</i><sub>0</sub></span> 7,33 dB); 16-QAM 7,88 dB (<span class="math-inline"><i>E</i><sub>s</sub>/<i>N</i><sub>0</sub></span> 13,90 dB); 64-QAM 11,95 dB (<span class="math-inline"><i>E</i><sub>s</sub>/<i>N</i><sub>0</sub></span> 19,74 dB).</li>
+          <li><strong>Optimasi S0 s.d. S3 &amp; R0:</strong> Semua opsi (Modulasi, <span class="math-inline"><i>N</i><sub>RB</sub></span>) yang memenuhi target BER diuji dan dipilih berdasarkan laju data nominal tertinggi. Mengurangi <span class="math-inline"><i>N</i><sub>RB</sub></span> menurunkan noise floor hingga +13,98 dB (25 ke 1 RB).</li>
           <li><strong>Evaluasi Rayleigh:</strong> Simulasi sistem-level memakai CSI sesaat per realisasi; sedangkan BER rata-rata Rayleigh tanpa CSI dihitung terpisah untuk validasi kurva modulasi.</li>
         </ul>
       </article>
@@ -1197,7 +1174,7 @@
           <div class="chart-head"><h2>Batasan Penelitian</h2></div>
           <ul class="doc-list">
             <li>Konfigurasi riset utama berfokus pada <strong>900 MHz dan 1800 MHz</strong> pada target BER <code>10⁻²</code>; opsi 700 MHz di simulator merupakan suplemen eksploratori.</li>
-            <li>Laju nominal <code>R_b = B_active · k</code> dihitung tanpa <em>channel coding</em> (FEC), protokol overhead, maupun penjadwalan multi-user, sehingga bukan throughput aktual LTE.</li>
+            <li>Laju nominal <span class="math-inline"><i>R</i><sub>b</sub> = <i>B</i><sub>active</sub> &middot; <i>k</i></span> dihitung tanpa <em>channel coding</em> (FEC), protokol overhead, maupun penjadwalan multi-user, sehingga bukan throughput aktual LTE.</li>
             <li>Parameter propagasi CI diekstrapolasi dari data Korea Selatan (Park et al., 2023) karena belum ada pengukuran drive-test lapangan Indonesia pada studi ini.</li>
             <li>Peta zona 2D adalah model radial hipotetis simetris (1–12 km), bukan peta kontur geografis sebenarnya.</li>
             <li>Estimasi radius yang mencapai 12 km bersifat tersensor kanan (<code>&gt;= 12 km</code>).</li>
@@ -1221,11 +1198,6 @@
 
   <section id="tab-dic" class="tab-panel" role="tabpanel" aria-label="Kamus dan Persamaan">
     <div class="subpage">
-      <div class="callout">
-        <strong>Ensiklopedia RuralLink (127 Istilah):</strong> Referensi cepat istilah, singkatan, persamaan, satuan, dan batasan riset untuk persiapan presentasi dan tanya-jawab.
-        Setiap entri memiliki status eksplisit: <em>Diimplementasikan di RuralLink</em>, <em>Latar belakang teoretis</em>, atau <em>Konteks literatur</em>.
-      </div>
-
       <div class="filter-row">
         <input type="search" id="glossSearch" class="search-input" placeholder="Cari istilah, kepanjangan, definisi, atau persamaan (mis. Eb/N0, Wilson, CSI)..." aria-label="Cari istilah kamus" />
         <select id="glossCat" style="width:auto; min-width:240px;" aria-label="Filter kategori kamus">
@@ -1648,7 +1620,7 @@
     document.getElementById("kpiPl").textContent = `${resCur.pl.toFixed(2)} dB`;
     document.getElementById("kpiPlSub").textContent = `Margin shadow ${resCur.margin.toFixed(1)} dB`;
     document.getElementById("kpiNoise").textContent = `${resCur.noiseDbm.toFixed(2)} dBm`;
-    document.getElementById("kpiNoiseSub").textContent = `B_active = ${(resCur.bActive / 1e6).toFixed(2)} MHz (${resCur.nRb} RB)`;
+    document.getElementById("kpiNoiseSub").innerHTML = `<span class="math-inline"><i>B</i><sub>active</sub></span> = ${(resCur.bActive / 1e6).toFixed(2)} MHz (${resCur.nRb} RB)`;
     document.getElementById("kpiSnr").textContent = `${resCur.snrDb.toFixed(2)} dB`;
     document.getElementById("kpiSnrSub").textContent = `Power/RB = ${resCur.pPerRb.toFixed(1)} dBm`;
 
@@ -1854,15 +1826,15 @@
     glossCatEl.appendChild(opt);
   });
 
+  function stripGlossStatus(raw) {
+    return String(raw || "").replace(
+      /^\[(Diimplementasikan di RuralLink|Konteks literatur \/ tidak diimplementasikan|Latar belakang teoretis)\]\s*/,
+      ""
+    );
+  }
+
   function formatGlossDesc(raw) {
-    const text = String(raw || "");
-    const m = text.match(/^\[(Diimplementasikan di RuralLink|Konteks literatur \/ tidak diimplementasikan|Latar belakang teoretis)\]\s*(.*)$/);
-    if (!m) return escHtml(text);
-    const label = m[1];
-    const cls = label.startsWith("Diimplementasikan")
-      ? "gloss-badge-impl"
-      : (label.startsWith("Konteks") ? "gloss-badge-lit" : "gloss-badge-theory");
-    return `<span class="gloss-badge ${cls}">${escHtml(label)}</span>${escHtml(m[2])}`;
+    return escHtml(stripGlossStatus(raw));
   }
 
   function formatGlossEq(raw) {
@@ -1916,7 +1888,7 @@
             <tr>
               <th style="width:16%;">Istilah</th>
               <th style="width:18%;">Kepanjangan / Arti</th>
-              <th style="width:44%;">Penjelasan &amp; Status di RuralLink</th>
+              <th style="width:44%;">Penjelasan</th>
               <th style="width:22%;">Persamaan / Nilai</th>
             </tr>
           </thead>
@@ -1931,7 +1903,7 @@
     const filtered = GLOSS_ENTRIES.filter((e) => {
       if (cat !== "ALL" && e.k !== cat) return false;
       if (!q) return true;
-      return (e.i + " " + e.p + " " + e.d + " " + e.eq).toLowerCase().includes(q);
+      return (e.i + " " + e.p + " " + stripGlossStatus(e.d) + " " + e.eq).toLowerCase().includes(q);
     });
 
     document.getElementById("glossCount").textContent =
